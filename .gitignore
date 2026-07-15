@@ -1,31 +1,98 @@
-# Built things
-_Debug/
-Compiled/
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Catch the Button!</title>
+<style>
+body{
+margin:0;
+overflow:hidden;
+background:#87CEEB;
+font-family:Arial;
+}
+#score{
+position:absolute;
+top:10px;
+left:10px;
+font-size:30px;
+font-weight:bold;
+}
+#btn{
+position:absolute;
+padding:15px 25px;
+font-size:24px;
+border:none;
+border-radius:15px;
+cursor:pointer;
+}
+.animal{
+position:absolute;
+font-size:40px;
+cursor:pointer;
+user-select:none;
+}
+</style>
+</head>
+<body>
 
-# AudioCache can be rebuilt from sources
-AudioCache/
+<div id="score">Score: 0</div>
+<button id="btn">🎯 Tap Me!</button>
 
-# Lockfile
-_OpenInEditor.lock
+<script>
+let score=0;
 
-# User settings
-Game.agf.user
-*.crm.user
+const btn=document.getElementById("btn");
+const scoreText=document.getElementById("score");
 
-# Backups
-Game.agf.bak
-backup_acsprset.spr
+function moveButton(){
+btn.style.left=Math.random()*(window.innerWidth-150)+"px";
+btn.style.top=Math.random()*(window.innerHeight-80)+"px";
+}
 
-# Memory dumps
-*.dmp
+btn.onclick=function(){
+score++;
+scoreText.innerHTML="Score: "+score;
+moveButton();
+};
 
-# Temporary files
-# temporarily created during sprite or room background compression
-~aclzw.tmp
-# temporary, main game data, before getting packed into exe
-game28.dta
-# temporary build of the game before being moved to Compiled/ folder
-*.exe
+moveButton();
 
-# Log files
-warnings.log
+const animals=["🐶","🐱","🐰","🐵","🦊"];
+
+for(let i=0;i<5;i++){
+
+let a=document.createElement("div");
+a.className="animal";
+a.innerHTML=animals[i];
+
+a.style.left=Math.random()*window.innerWidth+"px";
+a.style.top=Math.random()*window.innerHeight+"px";
+
+a.onclick=function(){
+score=0;
+scoreText.innerHTML="Score: 0";
+alert("😆 Wrong! You lost all your progress!");
+};
+
+document.body.appendChild(a);
+
+let dx=(Math.random()*4)+1;
+let dy=(Math.random()*4)+1;
+
+setInterval(()=>{
+let x=a.offsetLeft+dx;
+let y=a.offsetTop+dy;
+
+if(x<0||x>window.innerWidth-40)dx=-dx;
+if(y<0||y>window.innerHeight-40)dy=-dy;
+
+a.style.left=(a.offsetLeft+dx)+"px";
+a.style.top=(a.offsetTop+dy)+"px";
+
+},20);
+
+}
+</script>
+
+</body>
+</html>
